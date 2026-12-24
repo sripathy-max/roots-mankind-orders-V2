@@ -1,4 +1,4 @@
-const API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+const API_URL = 'https://script.google.com/u/0/home/projects/1ZRtMztaK_OyWhVv5c2kj36K5ojrK0DUP-SzuF_EVpEo13Qg1rREShZG5/edit';
 
 let productsCache = [];
 let photoVerified = false;
