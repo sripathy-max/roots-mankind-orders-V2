@@ -1,0 +1,9 @@
+{
+  "name": "ROOTS MANKIND Orders",
+  "short_name": "Roots Orders",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2942",
+  "theme_color": "#0f2942"
+}
