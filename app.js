@@ -119,7 +119,7 @@ document.getElementById('photoInput').addEventListener('change', e => {
   photoVerified = true;
   photoName = file.name;
   e.target.value = '';
-  status.textContent = 'Verified & discarded: ' + photoName;
+  status.textContent = 'Photo sent for verifification : ' + photoName;
   status.className = 'status ok';
 });
 
