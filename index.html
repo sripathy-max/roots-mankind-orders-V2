@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f2942" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>ROOTS MANKIND - Order Booking</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">ROOTS MANKIND</div>
+      <div class="brand-sub">Field Sales Order Booking</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="book">Book Order</button>
+      <button type="button" class="tab" data-tab="dashboard">Dashboard</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="panel-book" class="panel active">
+      <form id="orderForm" novalidate>
+        <div class="card">
+          <h2>HQ &amp; Representative</h2>
+          <div class="field">
+            <label for="hqSelect">HQ Name *</label>
+            <select id="hqSelect" required>
+              <option value="">Loading HQs...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="secretCode">HQ Secret Code *</label>
+            <input id="secretCode" type="password" inputmode="text" autocomplete="off" required placeholder="Enter HQ secret code" />
+          </div>
+          <div class="field">
+            <label for="wsfaCode">Dr WSFA Code (Numbers only) *</label>
+            <input id="wsfaCode" type="text" inputmode="numeric" pattern="\d+" required placeholder="e.g. 10452" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Product Quantities</h2>
+            <span id="totalQtyBadge" class="badge">Total: 0</span>
+          </div>
+          <div id="productList" class="product-list">Loading products...</div>
+        </div>
+
+        <div class="card">
+          <h2>Order Photo Verification</h2>
+          <p class="hint">Photo is verified on-device and discarded—never uploaded or saved to Google Drive.</p>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" />
+          <div id="photoStatus" class="status muted">No photo captured yet.</div>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn-primary">Submit Order</button>
+        <div id="formMessage" class="status" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="panel-dashboard" class="panel">
+      <div class="card">
+        <h2>Manager Dashboard</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label for="dashPin">Passcode</label>
+            <input id="dashPin" type="password" inputmode="numeric" placeholder="PIN" />
+          </div>
+          <div class="field">
+            <label for="dashDate">Date (IST)</label>
+            <input id="dashDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="dashHq">HQ Filter</label>
+            <select id="dashHq">
+              <option value="">All HQs</option>
+            </select>
+          </div>
+        </div>
+        <button id="loadDashBtn" type="button" class="btn-secondary">Load Summary</button>
+        <div id="dashError" class="status error"></div>
+      </div>
+
+      <div id="dashContent" class="hidden">
+        <div class="kpis">
+          <div class="kpi"><div id="kpiBookings" class="kpi-val">0</div><div class="kpi-lbl">Bookings</div></div>
+          <div class="kpi"><div id="kpiQty" class="kpi-val">0</div><div class="kpi-lbl">Total Qty</div></div>
+          <div class="kpi"><div id="kpiWsfa" class="kpi-val">0</div><div class="kpi-lbl">Active WSFA</div></div>
+        </div>
+
+        <div class="card">
+          <h3>HQ Leaderboard</h3>
+          <div id="hqTable"></div>
+        </div>
+
+        <div class="card">
+          <h3>WhatsApp Summary</h3>
+          <pre id="waSummary" class="wa-box"></pre>
+          <button id="copyWaBtn" type="button" class="btn-secondary">Copy Summary</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
