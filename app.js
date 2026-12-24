@@ -1,4 +1,4 @@
-const API_URL = 'https://script.google.com/u/0/home/projects/1ZRtMztaK_OyWhVv5c2kj36K5ojrK0DUP-SzuF_EVpEo13Qg1rREShZG5/edit';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzpqkdXcJygqDgCR4KhZrqoOawq5eC4dj2ONHSubaF4mjGaWj5aXsEVut5ByDbLUZ3v/exec';
 
 let productsCache = [];
 let photoVerified = false;
