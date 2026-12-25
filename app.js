@@ -24,13 +24,18 @@ function todayIST() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 }
 
+function switchTab(target) {
+  const tabName = target || 'book';
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+}
+
 document.querySelectorAll('.tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-  });
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll('[data-back-to]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.backTo || 'book'));
 });
 
 function showSubmitModal(title, message, isError) {
@@ -125,6 +130,14 @@ function initAuthGates_() {
         statusEl.textContent = 'Select HQ and enter code.';
         statusEl.className = 'status muted';
       }
+    });
+
+    hqEl.addEventListener('change', () => {
+      if (authSessions[tabName]) setGateUnlocked_(tabName, false, null);
+    });
+
+    codeEl.addEventListener('input', () => {
+      if (authSessions[tabName]) setGateUnlocked_(tabName, false, null);
     });
 
     unlockBtn.addEventListener('click', async () => {
@@ -260,7 +273,7 @@ document.getElementById('photoInput').addEventListener('change', e => {
   photoVerified = true;
   photoName = file.name;
   e.target.value = '';
-  status.textContent = 'Photo sent for verifification : ' + photoName;
+  status.textContent = 'Sent for verification: ' + photoName;
   status.className = 'status ok';
 });
 
@@ -324,7 +337,6 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     setStatus(msg, successText, false);
     showSubmitModal('Order Submitted', successText, false);
 
-    // Reset order-specific fields and rotate submissionKey only after confirmed save
     document.getElementById('wsfaCode').value = '';
     document.querySelectorAll('.product-qty').forEach(inp => (inp.value = ''));
     updateTotalQty();
@@ -421,11 +433,24 @@ initAuthGates_();
 loadMeta();
 
 
+
 // const API_URL = 'https://script.google.com/macros/s/AKfycbzpqkdXcJygqDgCR4KhZrqoOawq5eC4dj2ONHSubaF4mjGaWj5aXsEVut5ByDbLUZ3v/exec';
 // let productsCache = [];
+// let hqListsCache = { HQ_Name: [], FLM_Name: [], SLM_Name: [] };
 // let photoVerified = false;
 // let photoName = '';
 // let submissionKey = newSubmissionKey();
+
+// const HQ_FIELD_BY_DESIGNATION = {
+//   MR: 'HQ_Name',
+//   FLM: 'FLM_Name',
+//   SLM: 'SLM_Name'
+// };
+
+// const authSessions = {
+//   dashboard: null,
+//   manager: null
+// };
 
 // function newSubmissionKey() {
 //   return 'SUB-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
@@ -480,6 +505,125 @@ loadMeta();
 //   });
 // }
 
+// function uniqueSortedList_(arr) {
+//   return Array.from(
+//     new Set((Array.isArray(arr) ? arr : []).map(v => String(v || '').trim()).filter(Boolean))
+//   ).sort((a, b) => a.localeCompare(b));
+// }
+
+// function populateGateHqDropdown_(gateEl, designation) {
+//   const hqSelect = gateEl.querySelector('[data-role="hq"]');
+//   const hqLabel = gateEl.querySelector('[data-role="hq-label"]');
+//   if (!hqSelect) return;
+
+//   const key = HQ_FIELD_BY_DESIGNATION[designation];
+//   hqSelect.innerHTML = '';
+
+//   if (!key) {
+//     if (hqLabel) hqLabel.textContent = 'HQ *';
+//     hqSelect.disabled = true;
+//     hqSelect.add(new Option('Select Designation first', ''));
+//     return;
+//   }
+
+//   if (hqLabel) hqLabel.textContent = `${key} *`;
+//   hqSelect.disabled = false;
+//   hqSelect.add(new Option(`Select ${key}`, ''));
+
+//   const options = uniqueSortedList_(hqListsCache[key] || hqListsCache.HQ_Name);
+//   options.forEach(val => hqSelect.add(new Option(val, val)));
+// }
+
+// function setGateUnlocked_(tabName, unlocked, sessionData) {
+//   const panel = document.getElementById('panel-' + tabName);
+//   if (!panel) return;
+//   const gate = panel.querySelector('.auth-gate');
+//   const content = panel.querySelector('.gate-content');
+//   authSessions[tabName] = unlocked ? (sessionData || null) : null;
+//   if (gate) gate.classList.toggle('hidden', Boolean(unlocked));
+//   if (content) content.classList.toggle('hidden', !unlocked);
+// }
+
+// function initAuthGates_() {
+//   document.querySelectorAll('.auth-gate').forEach(gateEl => {
+//     const tabName = gateEl.dataset.gate;
+//     const desigEl = gateEl.querySelector('[data-role="designation"]');
+//     const hqEl = gateEl.querySelector('[data-role="hq"]');
+//     const codeEl = gateEl.querySelector('[data-role="code"]');
+//     const unlockBtn = gateEl.querySelector('[data-role="unlock"]');
+//     const statusEl = gateEl.querySelector('[data-role="status"]');
+//     if (!desigEl || !hqEl || !codeEl || !unlockBtn) return;
+
+//     desigEl.addEventListener('change', () => {
+//       setGateUnlocked_(tabName, false, null);
+//       populateGateHqDropdown_(gateEl, desigEl.value);
+//       if (statusEl) {
+//         statusEl.textContent = 'Select HQ and enter code.';
+//         statusEl.className = 'status muted';
+//       }
+//     });
+
+//     unlockBtn.addEventListener('click', async () => {
+//       const designation = desigEl.value.trim();
+//       const hq = hqEl.value.trim();
+//       const code = codeEl.value.trim();
+
+//       if (!designation || !hq || !code) {
+//         if (statusEl) {
+//           statusEl.textContent = 'Designation, HQ, and code are required.';
+//           statusEl.className = 'status error';
+//         }
+//         return;
+//       }
+
+//       unlockBtn.disabled = true;
+//       if (statusEl) {
+//         statusEl.textContent = 'Verifying...';
+//         statusEl.className = 'status muted';
+//       }
+
+//       try {
+//         const res = await fetch(API_URL, {
+//           method: 'POST',
+//           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+//           body: JSON.stringify({
+//             action: 'verifyAccess',
+//             tab: tabName,
+//             designation,
+//             hq,
+//             code
+//           })
+//         });
+//         const data = await res.json();
+//         if (!data.ok) throw new Error(data.error || data.message || 'Invalid credentials');
+
+//         setGateUnlocked_(tabName, true, { designation, hq, code, scope: data.scope || null });
+//         if (statusEl) {
+//           statusEl.textContent = 'Verified.';
+//           statusEl.className = 'status ok';
+//         }
+
+//         if (tabName === 'dashboard') {
+//           const dashHq = document.getElementById('dashHq');
+//           const dashPin = document.getElementById('dashPin');
+//           if (dashPin) dashPin.value = code;
+//           if (dashHq && designation === 'MR') dashHq.value = hq;
+//           const loadBtn = document.getElementById('loadDashBtn');
+//           if (loadBtn) loadBtn.click();
+//         }
+//       } catch (err) {
+//         setGateUnlocked_(tabName, false, null);
+//         if (statusEl) {
+//           statusEl.textContent = err.message || 'Verification failed.';
+//           statusEl.className = 'status error';
+//         }
+//       } finally {
+//         unlockBtn.disabled = false;
+//       }
+//     });
+//   });
+// }
+
 // async function loadMeta() {
 //   const hqSelect = document.getElementById('hqSelect');
 //   const productList = document.getElementById('productList');
@@ -489,6 +633,12 @@ loadMeta();
 //     if (!data.ok) throw new Error(data.message || 'Failed to load metadata');
 
 //     const hqs = Array.isArray(data.hqs) ? data.hqs : [];
+//     hqListsCache = {
+//       HQ_Name: uniqueSortedList_((data.hqLists && data.hqLists.HQ_Name) || hqs),
+//       FLM_Name: uniqueSortedList_(data.hqLists && data.hqLists.FLM_Name),
+//       SLM_Name: uniqueSortedList_(data.hqLists && data.hqLists.SLM_Name)
+//     };
+
 //     hqSelect.innerHTML = '<option value="">Select HQ</option>' +
 //       hqs.map(hq => `<option value="${escapeHtml(hq)}">${escapeHtml(hq)}</option>`).join('');
 
@@ -497,6 +647,11 @@ loadMeta();
 //       dashHq.innerHTML = '<option value="">All HQs</option>' +
 //         hqs.map(hq => `<option value="${escapeHtml(hq)}">${escapeHtml(hq)}</option>`).join('');
 //     }
+
+//     document.querySelectorAll('.auth-gate').forEach(gateEl => {
+//       const desig = gateEl.querySelector('[data-role="designation"]').value;
+//       if (desig) populateGateHqDropdown_(gateEl, desig);
+//     });
 
 //     productsCache = Array.isArray(data.products) ? data.products : [];
 //     productList.innerHTML = productsCache.map(p => `
@@ -632,7 +787,8 @@ loadMeta();
 // document.getElementById('loadDashBtn').addEventListener('click', async () => {
 //   const errEl = document.getElementById('dashError');
 //   errEl.textContent = '';
-//   const pin = document.getElementById('dashPin').value.trim();
+//   const pinInput = document.getElementById('dashPin');
+//   const pin = (pinInput && pinInput.value.trim()) || (authSessions.dashboard && authSessions.dashboard.code) || '';
 //   const date = document.getElementById('dashDate').value;
 //   const hq = document.getElementById('dashHq').value;
 
@@ -697,4 +853,6 @@ loadMeta();
 //   });
 // }
 
+// initAuthGates_();
 // loadMeta();
+
