@@ -2,87 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0f2942" />
-  <title>ROOTS MANKIND - Order Booking</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
+  <title>ROOTS MANKIND - Order Booking</title>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-title">ROOTS MANKIND</div>
-    <div class="brand-sub">Field Sales Order Booking</div>
-    <div class="tabs">
-      <button class="tab active" data-tab="book" type="button">Book Order</button>
-      <button class="tab" data-tab="dashboard" type="button">Dashboard</button>
-      <button class="tab" data-tab="manager" type="button">Manager</button>
+    <div class="brand">
+      <div class="brand-title">ROOTS MANKIND</div>
+      <div class="brand-sub">Field Sales Order Booking</div>
     </div>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="book">Book Order</button>
+      <button type="button" class="tab" data-tab="dashboard">Dashboard</button>
+      <button type="button" class="tab" data-tab="manager">Manager</button>
+    </nav>
   </header>
 
   <main class="container">
-    <!-- 1. Open Order Booking Tab -->
-    <section class="panel active" id="panel-book">
+    <section id="panel-book" class="panel active">
       <form id="orderForm" novalidate>
         <div class="card">
           <h2>HQ &amp; Representative</h2>
-
           <div class="field">
-            <label for="hqName">HQ Name *</label>
-            <select id="hqName" name="hqName" required>
-              <option value="">Select HQ</option>
+            <label for="hqSelect">HQ Name *</label>
+            <select id="hqSelect" required>
+              <option value="">Loading HQs...</option>
             </select>
           </div>
-
           <div class="field">
-            <label for="hqSecretCode">HQ Secret Code *</label>
-            <input
-              type="password"
-              id="hqSecretCode"
-              name="hqSecretCode"
-              autocomplete="off"
-              placeholder="Enter HQ secret code"
-              required
-            />
+            <label for="secretCode">HQ Secret Code *</label>
+            <input id="secretCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter HQ secret code" />
           </div>
-
           <div class="field">
             <label for="wsfaCode">Dr WSFA Code (Numbers only) *</label>
-            <input
-              type="text"
-              id="wsfaCode"
-              name="wsfaCode"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              placeholder="e.g. 10452"
-              required
-            />
+            <input id="wsfaCode" type="text" inputmode="numeric" pattern="\d+" required placeholder="e.g. 10452" />
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <h2>Product Quantities</h2>
-            <span class="badge" id="totalBadge">Total: 0</span>
+            <span id="totalQtyBadge" class="badge">Total: 0</span>
           </div>
-          <div class="product-list" id="productList"></div>
+          <div id="productList" class="product-list">Loading products...</div>
         </div>
 
         <div class="card">
           <h2>Order Photo Verification</h2>
           <p class="hint">Photo is sent for verification on-device and not saved to Google Drive.</p>
-          <div class="field">
-            <input type="file" id="photoInput" accept="image/*" capture="environment" />
-          </div>
-          <div class="status muted" id="photoStatus">No photo captured yet.</div>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" />
+          <div id="photoStatus" class="status muted">No photo captured yet.</div>
         </div>
 
-        <button class="btn-primary" id="submitBtn" type="submit">Submit Order</button>
-        <div class="status muted" id="formStatus"></div>
+        <button id="submitBtn" type="submit" class="btn-primary">Submit Order</button>
+        <div id="formMessage" class="status" role="alert"></div>
       </form>
     </section>
 
-    <!-- 2. Gated Dashboard Tab -->
-    <section class="panel" id="panel-dashboard">
+    <section id="panel-dashboard" class="panel">
       <div class="auth-gate" data-gate="dashboard">
         <div class="card">
           <h2>Dashboard Access</h2>
@@ -102,96 +82,108 @@
             </select>
           </div>
           <div class="field">
-            <label for="dash-code">EMP Code / Secret Code *</label>
-            <input
-              type="password"
-              id="dash-code"
-              data-role="code"
-              autocomplete="off"
-              placeholder="Enter secret code"
-            />
+            <label for="dash-code">EMP / Secret Code *</label>
+            <input id="dash-code" type="password" data-role="code" autocomplete="off" placeholder="Enter secret code" />
           </div>
-          <button class="btn-primary" type="button" data-role="unlock">Unlock Dashboard</button>
+          <button type="button" class="btn-primary" data-role="unlock">Unlock Dashboard</button>
           <div class="status muted" data-role="status">Select Designation, HQ, and enter code.</div>
         </div>
       </div>
 
       <div class="gate-content hidden" data-content="dashboard">
         <div class="card">
-          <h2>Dashboard Filters</h2>
+          <h2>Manager Dashboard</h2>
           <div class="grid-3">
             <div class="field">
-              <label for="dashFrom">From</label>
-              <input type="date" id="dashFrom" />
+              <label for="dashPin">Passcode</label>
+              <input id="dashPin" type="password" inputmode="numeric" placeholder="PIN" />
             </div>
             <div class="field">
-              <label for="dashTo">To</label>
-              <input type="date" id="dashTo" />
+              <label for="dashDate">Date (IST)</label>
+              <input id="dashDate" type="date" />
             </div>
             <div class="field">
-              <label for="dashSearch">WSFA / Search</label>
-              <input type="text" id="dashSearch" placeholder="Filter by WSFA code" />
+              <label for="dashHq">HQ Filter</label>
+              <select id="dashHq">
+                <option value="">All HQs</option>
+              </select>
             </div>
           </div>
-          <button class="btn-secondary" id="refreshDashBtn" type="button">Refresh Summary</button>
-          <div class="status muted" id="dashStatus"></div>
+          <button id="loadDashBtn" type="button" class="btn-secondary">Load Summary</button>
+          <div id="dashError" class="status error"></div>
         </div>
 
-        <div class="kpis">
-          <div class="kpi">
-            <div class="kpi-val" id="kpiOrders">0</div>
-            <div class="kpi-lbl">Orders</div>
+        <div id="dashContent" class="hidden">
+          <div class="kpis">
+            <div class="kpi"><div id="kpiBookings" class="kpi-val">0</div><div class="kpi-lbl">Bookings</div></div>
+            <div class="kpi"><div id="kpiQty" class="kpi-val">0</div><div class="kpi-lbl">Total Qty</div></div>
+            <div class="kpi"><div id="kpiWsfa" class="kpi-val">0</div><div class="kpi-lbl">Active WSFA</div></div>
           </div>
-          <div class="kpi">
-            <div class="kpi-val" id="kpiUnits">0</div>
-            <div class="kpi-lbl">Total Units</div>
+
+          <div class="card">
+            <h3>HQ Leaderboard</h3>
+            <div id="hqTable"></div>
           </div>
-          <div class="kpi">
-            <div class="kpi-val" id="kpiDoctors">0</div>
-            <div class="kpi-lbl">Unique Doctors</div>
+
+          <div class="card">
+            <h3>WhatsApp Summary</h3>
+            <pre id="waSummary" class="wa-box"></pre>
+            <button id="copyWaBtn" type="button" class="btn-secondary">Copy Summary</button>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section id="panel-manager" class="panel">
+      <div class="auth-gate" data-gate="manager">
         <div class="card">
-          <h3>Product Totals</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Qty</th>
-              </tr>
-            </thead>
-            <tbody id="dashProductBody">
-              <tr>
-                <td colspan="2">No data loaded.</td>
-              </tr>
-            </tbody>
-          </table>
+          <h2>Manager Access</h2>
+          <div class="field">
+            <label for="mgr-designation">Designation *</label>
+            <select id="mgr-designation" data-role="designation">
+              <option value="">Select Designation</option>
+              <option value="MR">MR</option>
+              <option value="FLM">FLM</option>
+              <option value="SLM">SLM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mgr-hq" data-role="hq-label">HQ *</label>
+            <select id="mgr-hq" data-role="hq" disabled>
+              <option value="">Select Designation first</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mgr-code">EMP / Secret Code *</label>
+            <input id="mgr-code" type="password" data-role="code" autocomplete="off" placeholder="Enter secret code" />
+          </div>
+          <button type="button" class="btn-primary" data-role="unlock">Unlock Manager</button>
+          <div class="status muted" data-role="status">Select Designation, HQ, and enter code.</div>
         </div>
+      </div>
 
+      <div class="gate-content hidden" data-content="manager">
         <div class="card">
-          <h3>Recent Orders</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>WSFA</th>
-                <th>Units</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="dashOrdersBody">
-              <tr>
-                <td colspan="4">No orders loaded.</td>
-              </tr>
-            </tbody>
-          </table>
+          <h3>Manager Workspace</h3>
+          <p class="hint">Verified. Manager modules will be added next.</p>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="card">
-          <h3>WhatsApp Summary</h3>
-          <pre class="wa-box" id="waSummaryBox"></pre>
-          <button class="btn-secondary" id="copyWaBtn" type="button">Copy WhatsApp Summary
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Submission Status</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button id="modalCloseBtn" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
 
 
 
