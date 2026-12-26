@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roots-mankind-v4';
+const CACHE_NAME = 'roots-mankind-v5';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
@@ -48,7 +48,8 @@ self.addEventListener('fetch', event => {
 });
 
 
-// const CACHE_NAME = 'roots-mankind-v3';
+
+// const CACHE_NAME = 'roots-mankind-v4';
 // const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 // self.addEventListener('install', event => {
@@ -96,4 +97,5 @@ self.addEventListener('fetch', event => {
 //       })
 //   );
 // });
+
 
